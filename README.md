@@ -241,16 +241,14 @@ Run your analytical SQL queries against the Data Mart to generate business insig
 
 ---
 
-📁 10. Project Structure
+## 10. Project Structure
 
-Ecommerce-Data-Warehousing/
+The project is organized into separate folders to maintain clean code, easy navigation, and better project management.
+
+```text
+E-commerce-Data-Warehousing/
 │
 ├── README.md
-│
-├── datasets/
-│   ├── customers.xlsx
-│   ├── products.xlsx
-│   └── sales.xlsx
 │
 ├── sql/
 │   ├── 01_create_database.sql
@@ -260,13 +258,29 @@ Ecommerce-Data-Warehousing/
 │   ├── 05_fact_tables.sql
 │   └── 06_data_mart.sql
 │
+├── datasets/
+│   ├── customers.csv
+│   ├── products.csv
+│   └── sales.csv
+│
 └── screenshots/
     ├── 01_create_database.png
     ├── 02_staging_table.png
     ├── 03_ods_table.png
     ├── 04_dim_table.png
     └── 05_fact_table.png
+```
 
+### Folder Description
+
+| Folder/File | Description |
+|---|---|
+| `sql/` | SQL scripts for database development |
+| `datasets/` | Raw e-commerce datasets |
+| `screenshots/` | Project implementation screenshots |
+| `README.md` | Project documentation |
+
+---
 ---
 
 👨‍💻 Author

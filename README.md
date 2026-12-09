@@ -22,51 +22,25 @@ Project Objectives
 
 ---
 
-🏗️ 2. Project Architecture
+## 2. Project Architecture
 
-The project follows a layered Data Warehouse architecture.
+This project follows a layered Data Warehouse architecture.
 
-       SOURCE DATA
-   ┌───────────────────┐
-   │ Customers Dataset │
-   │ Products Dataset  │
-   │ Sales Dataset     │
-   └─────────┬─────────┘
-             │
-             ▼
-   ┌───────────────────┐
-   │   STAGING LAYER   │
-   │  Raw Data Storage │
-   └─────────┬─────────┘
-             │
-             ▼
-   ┌───────────────────┐
-   │     ODS LAYER     │
-   │ Operational Data  │
-   │      Storage      │
-   └─────────┬─────────┘
-             │
-             ▼
-   ┌───────────────────┐
-   │ DATA WAREHOUSE    │
-   │                   │
-   │ Dimension Tables  │
-   │ Fact Tables       │
-   └─────────┬─────────┘
-             │
-             ▼
-   ┌───────────────────┐
-   │     DATA MART     │
-   │ Analytical Data   │
-   └─────────┬─────────┘
-             │
-             ▼
-   ┌───────────────────┐
-   │ BUSINESS ANALYSIS │
-   │ SQL Reports       │
-   │ Business Insights │
-   └───────────────────┘
+```mermaid
+flowchart TD
+    A["Source Data"] --> B["Staging Layer"]
+    B --> C["ODS Layer"]
+    C --> D["Data Warehouse"]
+    D --> E["Data Mart"]
+    E --> F["Business Analysis & Reporting"]
 
+    A1["Customers Dataset"] --> A
+    A2["Products Dataset"] --> A
+    A3["Sales Dataset"] --> A
+
+    D --> G["Dimension Tables"]
+    D --> H["Fact Tables"]
+```
 ---
 
 🗄️ 3. Data Warehouse Design
@@ -100,34 +74,17 @@ Additional fact and dimension tables are defined in the SQL implementation scrip
 
 The Star Schema organizes business measurements into a central fact table connected to dimension tables.
 
-Conceptual Design
+## 4. Star Schema Design
 
-             ┌──────────────────┐
-             │ DIM_CUSTOMERS    │
-             │------------------│
-             │ Customer_ID (PK) │
-             │ Customer_Name    │
-             └────────┬─────────┘
-                      │
-                      │
-┌─────────────────┐   │   ┌─────────────────┐
-│ DIM_PRODUCTS    │   │   │ DIM_DATE        │
-│-----------------│   │   │-----------------│
-│ Product_ID (PK) │   │   │ Date_ID (PK)    │
-│ Product_Name    │   │   │ Date            │
-└────────┬────────┘   │   └────────┬────────┘
-         │            │            │
-         └────────────┼────────────┘
-                      │
-              ┌───────▼────────┐
-              │ FACT_SALES     │
-              │----------------│
-              │ Sales_ID (PK)  │
-              │ Customer_ID FK │
-              │ Product_ID FK  │
-              │ Date_ID FK     │
-              │ Sales Amount   │
-              └────────────────┘
+The data warehouse uses a Star Schema consisting of a central sales fact table connected to dimension tables.
+
+```mermaid
+flowchart TD
+    C["dim_customers"] --> F["fact_sales"]
+    P["dim_products"] --> F
+    D["dim_date"] --> F
+    S["dim_stores"] --> F
+```
 
 Note: This is a conceptual Star Schema. Verify the actual column names and relationships against your implemented SQL tables.
 
